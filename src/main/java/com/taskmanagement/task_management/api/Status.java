@@ -2,10 +2,12 @@ package com.taskmanagement.task_management.api;
 
 public enum Status {
 
-    Done("Done"),
-    Ready("Ready"),
-    Progress("Progress");
+    Done("CONCLUÍDO"),
+    Ready("A FAZER"),
+    Progress("EM PROGRESSO");
+
     private String description;
+
     Status (String description) {
         this.description = description;
     }

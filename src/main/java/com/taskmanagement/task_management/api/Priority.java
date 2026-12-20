@@ -2,10 +2,12 @@ package com.taskmanagement.task_management.api;
 
 public enum Priority {
 
-    High("High"),
-    Low("Low"),
-    Normal("Normal");
+    High("Prioridade alta"),
+    Low("Baixa prioridade"),
+    Normal("prioridade normal");
+
     private String description;
+
     Priority (String description) {
         this.description = description;
     }

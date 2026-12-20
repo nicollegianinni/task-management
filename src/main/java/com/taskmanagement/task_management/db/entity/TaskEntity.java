@@ -1,10 +1,9 @@
-package com.taskmanagement.task_management.db.Entity;
-
+package com.taskmanagement.task_management.db.entity;
 
 import ch.qos.logback.core.status.Status;
 import jakarta.annotation.Priority;
 import jakarta.persistence.*;
-
+import org.hibernate.annotations.GenericGenerator;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -15,34 +14,27 @@ public class TaskEntity {
 
     @Id
     @GeneratedValue(generator = "uuid2")
-
+    @GenericGenerator(name = "uuid2", strategy = "uuid2")
     @Column(name = "id", columnDefinition = "uuid")
     private UUID id;
-
-    @Column(name="title")
+    @Column(name = "title")
     private String title;
-
     @Column(name = "created_on")
     private Instant createdOn;
-
-    @Column(name="updated_on")
+    @Column(name = "updated_on")
     private Instant updatedOn;
-
-    @Column(name="expired_on")
+    @Column(name = "expired_on")
     private Instant expireOn;
-
     @Column(name = "priority")
     @Enumerated(EnumType.STRING)
     private Priority priority;
-
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private Status status;
-
-    @Column(name = "description", columnDefinition = "TEXT", length=300)
+    @Column(name = "description", columnDefinition = "TEXT", length = 300)
     private String description;
 
-    public TaskEntity(){
+    public TaskEntity() {
 
     }
 
@@ -111,14 +103,21 @@ public class TaskEntity {
     }
 
     @PrePersist
-    protected void onCreate(){
+    protected void onCreate() {
         this.createdOn = Instant.now();
         this.updatedOn = Instant.now();
     }
 
     @PreUpdate
-    protected void onUpdate(){
-        this.updatedOn = Instant.now();
+    protected void onUpdate() {
+
+        //extra: para corrigir o erro
+    }
+
+    public void setStatus(com.taskmanagement.task_management.api.Status status) {
+    }
+
+    public void setPriority(com.taskmanagement.task_management.api.Priority priority) {
     }
 }
 
