@@ -36,7 +36,6 @@ public class TaskService {
     }
 
 
-
     public void saveTask (final TaskEntity taskEntity){
         taskRepository.save(new TaskEntity());
     }

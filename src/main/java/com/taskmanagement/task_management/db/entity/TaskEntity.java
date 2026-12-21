@@ -3,7 +3,6 @@ package com.taskmanagement.task_management.db.entity;
 import ch.qos.logback.core.status.Status;
 import jakarta.annotation.Priority;
 import jakarta.persistence.*;
-import org.hibernate.annotations.GenericGenerator;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -13,18 +12,22 @@ import java.util.UUID;
 public class TaskEntity {
 
     @Id
-    @GeneratedValue(generator = "uuid2")
-    @GenericGenerator(name = "uuid2", strategy = "uuid2")
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", columnDefinition = "uuid")
     private UUID id;
+
     @Column(name = "title")
     private String title;
+
     @Column(name = "created_on")
     private Instant createdOn;
+
     @Column(name = "updated_on")
     private Instant updatedOn;
+
     @Column(name = "expired_on")
     private Instant expireOn;
+
     @Column(name = "priority")
     @Enumerated(EnumType.STRING)
     private Priority priority;
